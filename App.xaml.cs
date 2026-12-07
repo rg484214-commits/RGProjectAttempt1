@@ -2,6 +2,7 @@
 
 namespace RGProjectAttempt1
 {
+
     public partial class App : Application
     {
         public App()
@@ -13,5 +14,7 @@ namespace RGProjectAttempt1
         {
             return new Window(new AppShell());
         }
+
+
     }
 }
