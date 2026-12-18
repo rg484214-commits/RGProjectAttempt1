@@ -1,24 +1,17 @@
-﻿namespace RGProjectAttempt1
+﻿using AndroidX.Lifecycle;
+
+namespace RGProjectAttempt1
 {
     public partial class MainPage : ContentPage
     {
         int count = 0;
-
+        private GeographyViewModel _viewModel;
         public MainPage()
         {
             InitializeComponent();
-        }
 
-        private void OnCounterClicked(object? sender, EventArgs e)
-        {
-            count++;
-
-            if (count == 1)
-                CounterBtn.Text = $"Clicked {count} time";
-            else
-                CounterBtn.Text = $"Clicked {count} times";
-
-            SemanticScreenReader.Announce(CounterBtn.Text);
+            _viewModel = new GeographyViewModel();
+            BindingContext = _viewModel;
         }
 
         private async void Settings_Clicked(object sender, EventArgs e)
