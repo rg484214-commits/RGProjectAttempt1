@@ -16,6 +16,7 @@ namespace RGProjectAttempt1
         private HttpClient _httpClient;
 
         //events
+        public event PropertyChangedEventHandler? PropertyChanged;
 
         //base constructor
         public GeographyViewModel()
@@ -27,7 +28,6 @@ namespace RGProjectAttempt1
 
 
         //implementing Property handler for updates
-        public event PropertyChangedEventHandler? PropertyChanged;
         protected virtual void OnPropertyChanged(string? propertyName = null)
         {
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));

@@ -36,9 +36,21 @@
 
             <Picker></Picker>
 
+            <CollectionView>
+                <CollectionView.ItemsSource>
+                    <DataTemplate x:DataType="local:GeographyData">
+                        <HorizontalStackLayout>
+                            <Label Text="{Binding region}"/>
+                        </HorizontalStackLayout>
+                    </DataTemplate>
+                </CollectionView.ItemsSource>
+            </CollectionView>
+
         </VerticalStackLayout>
 
     </ScrollView>
+
+
 
 
 </ContentPage>

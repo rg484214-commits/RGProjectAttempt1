@@ -1,4 +1,5 @@
-﻿using AndroidX.Lifecycle;
+﻿//using AndroidX.Lifecycle;
+//needed to comment this out, not sure why!!! come back to this?
 
 namespace RGProjectAttempt1
 {

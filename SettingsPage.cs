@@ -4,7 +4,7 @@ using System.Text;
 
 namespace RGProjectAttempt1
 {
-    class SettingsPage
+    public class SettingsPage
     {
 
     }
