@@ -1,5 +1,4 @@
-﻿using Java.Net;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
@@ -15,10 +14,12 @@ namespace RGProjectAttempt1
         //private fields
         private GeographyData? _geographyData;
 
-          //backing fields for properties
+        //backing fields for properties
         private bool _isLoading;
         private string _monkeyTitle;
-        private string _url;
+
+        //URL constant
+        private const string GeographyUrl = "https://raw.githubusercontent.com/DonH-ITS/jsonfiles/main/countries-2026.json";
 
         //temporarily making a collection of countries? we'll see how this works out
         private ObservableCollection<GeographyData> _countries = new();
@@ -27,10 +28,13 @@ namespace RGProjectAttempt1
         //implementing propertychanged to make sure that data binded properties will update visually
         public event PropertyChangedEventHandler? PropertyChanged;
 
+        //commands
+        public Command LoadGeographyDataCommand { get; }
+
         //base constructor
         public GeographyViewModel()
         {
-            
+            LoadGeographyDataCommand = new Command(async () => await DownloadGeographyData(GeographyUrl));
         }
 
         //useful properties
@@ -61,6 +65,7 @@ namespace RGProjectAttempt1
         //methods to check if we're loading the information from the web api the first time
         public bool IsLoading
         {
+
             get => _isLoading;
             set
             {
@@ -75,12 +80,15 @@ namespace RGProjectAttempt1
         public bool IsNotBusy => !IsNotBusy;
 
         //Downloading and restructuring API
-        public async Task DownloadGeographyData()
+        public async Task DownloadGeographyData(string GeographyUrl)
         {
             IsLoading = true;
+            string ErrorMessage = "";
+
             try
             {
                 string fileName = Path.Combine(FileSystem.Current.AppDataDirectory, $"GeographyData.json"); //return here later for later additions
+
                 if (File.Exists(fileName))
                 {
                     string text = await File.ReadAllTextAsync(fileName);
@@ -90,7 +98,7 @@ namespace RGProjectAttempt1
                 {
 
                     // Send an HTTP GET request using _httpClient.
-                    using var response = await App.Http.GetAsync(_url);
+                    using var response = await App.Http.GetAsync(GeographyUrl);
                     // Check that the response was successful.
                     if (response.IsSuccessStatusCode)
                     {
@@ -106,7 +114,7 @@ namespace RGProjectAttempt1
             }
             catch (Exception ex)
             {
-                //rrorMessage = ex.Message;
+                ErrorMessage = ex.Message;
                 return;
             }
             finally
