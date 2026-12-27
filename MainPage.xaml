@@ -3,6 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:local="clr-namespace:RGProjectAttempt1"
              x:Class="RGProjectAttempt1.MainPage"
+             x:DataType="local:GeographyViewModel"
              Title="{Binding MonkeyTitle}">
 
     <ContentPage.Background>
@@ -37,7 +38,12 @@
 
             <Picker></Picker>
 
-            <CollectionView ItemsSource="{Binding Countries}">
+            <Button Text="Geog"
+                    Command="{Binding LoadGeographyData}"/>
+
+            <Label Text="{Binding Countries}"/>
+
+                <CollectionView ItemsSource="{Binding Countries}">
                 <CollectionView.ItemTemplate>
                     <DataTemplate x:DataType="local:GeographyData">
                         <HorizontalStackLayout>

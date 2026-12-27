@@ -67,6 +67,7 @@ namespace RGProjectAttempt1
         {
 
             get => _isLoading;
+            //sets only if there's something to actually change, does nothing otherwise
             set
             {
                 if (_isLoading != value)
@@ -114,12 +115,14 @@ namespace RGProjectAttempt1
             }
             catch (Exception ex)
             {
+                //sets the errormessage to be whatever error caused it to trigger an exception in the first place
                 ErrorMessage = ex.Message;
                 return;
             }
             finally
             {
-                // Finally ALWAYS runs after the others
+                //runs after all the others
+                //sets IsLoading back to false because we're no longer loading if we reach the end of any version of the above
                 IsLoading = false;
             }
         }

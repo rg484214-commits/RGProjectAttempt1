@@ -5,7 +5,7 @@ namespace RGProjectAttempt1
 
     public partial class App : Application
     {
-        public static HttpClient Http = new();
+        public static HttpClient Http { get; } = new HttpClient();
         public App()
         {
             InitializeComponent();
