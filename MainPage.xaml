@@ -41,15 +41,16 @@
             <Button Text="Geog"
                     Command="{Binding LoadGeographyData}"/>
 
-            <Label Text="{Binding Countries}"/>
-
-                <CollectionView ItemsSource="{Binding Countries}">
+            <CollectionView Grid.Row="4"
+                            ItemsSource="{Binding Countries}">
                 <CollectionView.ItemTemplate>
                     <DataTemplate x:DataType="local:GeographyData">
-                        <HorizontalStackLayout>
-                            <Label Text="{Binding Countries}"/>
-                            <Label Text="Hey Guys"/>
-                        </HorizontalStackLayout>
+                        <VerticalStackLayout>
+                            <Label Text="{Binding region}"/>
+                            <Label Text="{Binding subregion}"/>
+                            <Label Text="{Binding population}"/>
+                            <Label Text="{Binding area}"/>
+                        </VerticalStackLayout>
                     </DataTemplate>
                 </CollectionView.ItemTemplate>
             </CollectionView>
