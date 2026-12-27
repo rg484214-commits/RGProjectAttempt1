@@ -37,8 +37,10 @@
 
             <Picker></Picker>
 
+            <!--the problem seems to be this, loadgeographydata isn't being found fsr-->
+            <!--finally sorted it, it was literally the word "Command" at the end of the command."-->
             <Button Text="Geog"
-                    Command="{Binding LoadGeographyData}"/>
+                    Command="{Binding LoadGeographyDataCommand}"/>
 
             <!--<Label Text="{Binding Countries}"/>-->
 

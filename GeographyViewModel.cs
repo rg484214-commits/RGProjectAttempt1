@@ -16,7 +16,7 @@ namespace RGProjectAttempt1
 
         //backing fields for properties
         private bool _isLoading = false;
-        private string _monkeyTitle;
+        //private string _monkeyTitle;
 
         //URL constant
         private const string GeographyUrl = "https://raw.githubusercontent.com/DonH-ITS/jsonfiles/main/countries-2026.json";
@@ -50,18 +50,19 @@ namespace RGProjectAttempt1
                 }
             }
         }
-        public string MonkeyTitle
-        {
-            get => _monkeyTitle;
-            set
-            {
-                if (_monkeyTitle != value)
-                {
-                    _monkeyTitle = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
+        //public string MonkeyTitle
+        //{
+        //    get => _monkeyTitle;
+        //    set
+        //    {
+        //        if (_monkeyTitle != value)
+        //        {
+        //            _monkeyTitle = value;
+        //            OnPropertyChanged();
+        //        }
+        //    }
+        //}
+
         //methods to check if we're loading the information from the web api the first time
         public bool IsLoading
         {
