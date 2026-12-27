@@ -4,7 +4,7 @@
              xmlns:local="clr-namespace:RGProjectAttempt1"
              x:Class="RGProjectAttempt1.MainPage"
              x:DataType="local:GeographyViewModel"
-             Title="{Binding MonkeyTitle}">
+             Title="Geographyyy">
 
     <ContentPage.Background>
         <LinearGradientBrush EndPoint="2,0">
@@ -13,7 +13,6 @@
             <GradientStop Color="LightGreen"
                           Offset="1.0" />
         </LinearGradientBrush>
-
     </ContentPage.Background>
 
     <ContentPage.ToolbarItems>
@@ -41,22 +40,26 @@
             <Button Text="Geog"
                     Command="{Binding LoadGeographyData}"/>
 
-            <Label Text="{Binding Countries}"/>
+            <!--<Label Text="{Binding Countries}"/>-->
 
-                <CollectionView ItemsSource="{Binding Countries}">
+            <CollectionView Grid.Row="4"
+                            ItemsSource="{Binding Countries}">
                 <CollectionView.ItemTemplate>
                     <DataTemplate x:DataType="local:GeographyData">
-                        <HorizontalStackLayout>
-                            <Label Text="{Binding Countries}"/>
-                            <Label Text="Hey Guys"/>
-                        </HorizontalStackLayout>
+                        <VerticalStackLayout Padding="10">
+                            <Label Text="{Binding region}"
+                                   FontSize="Large"/>
+                            <Label Text="{Binding subregion}"
+                                   FontSize="Medium"/>
+                            <Label Text="{Binding population}"
+                                   FontSize="Medium"/>
+                            <Label Text="{Binding area}"
+                                   FontSize="Medium"/>
+                        </VerticalStackLayout>
                     </DataTemplate>
                 </CollectionView.ItemTemplate>
             </CollectionView>
         </VerticalStackLayout>
     </ScrollView>
-
-
-
 
 </ContentPage>

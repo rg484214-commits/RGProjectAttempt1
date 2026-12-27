@@ -15,7 +15,7 @@ namespace RGProjectAttempt1
         private GeographyData? _geographyData;
 
         //backing fields for properties
-        private bool _isLoading;
+        private bool _isLoading = false;
         private string _monkeyTitle;
 
         //URL constant
@@ -65,7 +65,6 @@ namespace RGProjectAttempt1
         //methods to check if we're loading the information from the web api the first time
         public bool IsLoading
         {
-
             get => _isLoading;
             //sets only if there's something to actually change, does nothing otherwise
             set
