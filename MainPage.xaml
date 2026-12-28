@@ -29,35 +29,60 @@
                 Style="{StaticResource Headline}"
                 SemanticProperties.HeadingLevel="Level1" />
 
+            <!--the problem seems to be this, loadgeographydata isn't being found fsr-->
+            <!--finally sorted it, it was literally the word "Command" at the end of the command."-->
+            <Button Text="Click to Load Countries List"
+                    HorizontalOptions="Center"
+                    Command="{Binding LoadGeographyDataCommand}"/>
+
             <Label
-                Text="Select a Country below to get started:"
+                Text="Select a Sorting Style:"
                 Style="{StaticResource SubHeadline}"
                 SemanticProperties.HeadingLevel="Level2"
                 SemanticProperties.Description="Welcome to dot net Multi platform App U I" />
-
             <Picker></Picker>
 
-            <!--the problem seems to be this, loadgeographydata isn't being found fsr-->
-            <!--finally sorted it, it was literally the word "Command" at the end of the command."-->
-            <Button Text="Geog"
-                    Command="{Binding LoadGeographyDataCommand}"/>
-
             <!--<Label Text="{Binding Countries}"/>-->
+            
+            <!--not sure how to add columns here but I really want to!-->
 
-            <CollectionView Grid.Row="4"
-                            ItemsSource="{Binding Countries}">
+            <CollectionView x:Name="MainView"
+                            ItemsSource="{Binding Countries}"
+                            SelectionMode="Single">
                 <CollectionView.ItemTemplate>
                     <DataTemplate x:DataType="local:GeographyData">
-                        <VerticalStackLayout Padding="10">
-                            <Label Text="{Binding region}"
-                                   FontSize="Large"/>
-                            <Label Text="{Binding subregion}"
-                                   FontSize="Medium"/>
-                            <Label Text="{Binding population}"
-                                   FontSize="Medium"/>
-                            <Label Text="{Binding area}"
-                                   FontSize="Medium"/>
-                        </VerticalStackLayout>
+                        <Border Margin="20"
+                                Padding="20"
+                                BackgroundColor="LavenderBlush">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width=".15*"/>
+                                    <ColumnDefinition Width=".85*"/>
+                                </Grid.ColumnDefinitions>
+
+                                <Image x:Name="FlagDisplay"
+                                           Grid.Row="0" 
+                                           Grid.Column="0" 
+                                           HeightRequest="100"
+                                           WidthRequest="200"
+                                           Aspect="AspectFit"
+                                           HorizontalOptions="Start"
+                                           Source="{Binding flags.png}"/>
+                                
+                                <VerticalStackLayout Padding="10"
+                                                     Grid.Row="0"
+                                                     Grid.Column="1">
+                                    <Label Text="{Binding name.official}"
+                                           FontSize="Medium"
+                                           WidthRequest="200"
+                                           HorizontalOptions="Start"/>
+                                    <Label Text="{Binding region}"
+                                           FontSize="Small"/>
+                                    <Label Text="{Binding subregion}"
+                                           FontSize="Small"/>
+                                </VerticalStackLayout>
+                            </Grid>
+                        </Border>
                     </DataTemplate>
                 </CollectionView.ItemTemplate>
             </CollectionView>

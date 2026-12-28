@@ -27,5 +27,4 @@ namespace RGProjectAttempt1
         public bool unMember { get; set; }
 
     }
-
 }

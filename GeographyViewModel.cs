@@ -16,6 +16,7 @@ namespace RGProjectAttempt1
 
         //backing fields for properties
         private bool _isLoading = false;
+        private string _errorMessage = "";
         //private string _monkeyTitle;
 
         //URL constant
@@ -78,13 +79,24 @@ namespace RGProjectAttempt1
                 }
             }
         }
+        public string ErrorMessage
+        {
+            get => _errorMessage;
+            set
+            {
+                if (_errorMessage != value)
+                {
+                    _errorMessage = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
         public bool IsNotBusy => !IsNotBusy;
 
         //Downloading and restructuring API
         public async Task DownloadGeographyData(string GeographyUrl)
         {
             IsLoading = true;
-            string ErrorMessage = "";
 
             try
             {
