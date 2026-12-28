@@ -4,7 +4,7 @@
              xmlns:local="clr-namespace:RGProjectAttempt1"
              x:Class="RGProjectAttempt1.MainPage"
              x:DataType="local:GeographyViewModel"
-             Title="Geographyyy">
+             Title="Geographyyyy">
 
     <ContentPage.Background>
         <LinearGradientBrush EndPoint="2,0">
@@ -33,15 +33,51 @@
             <!--finally sorted it, it was literally the word "Command" at the end of the command."-->
             <Button Text="Click to Load Countries List"
                     HorizontalOptions="Center"
+                    HeightRequest="100"
+                    WidthRequest="400"
                     Command="{Binding LoadGeographyDataCommand}"/>
 
-            <Label
-                Text="Select a Sorting Style:"
-                Style="{StaticResource SubHeadline}"
-                SemanticProperties.HeadingLevel="Level2"
-                SemanticProperties.Description="Welcome to dot net Multi platform App U I" />
-            <Picker></Picker>
+            <Border>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width=".10*"/>
+                        <ColumnDefinition Width=".30*"/>
+                        <ColumnDefinition Width=".30*"/>
+                        <ColumnDefinition Width=".30*"/>
+                    </Grid.ColumnDefinitions>
 
+                    <Label
+                        Text="Select a Sorting Style:"
+                        Style="{StaticResource SubHeadline}"
+                        SemanticProperties.HeadingLevel="Level3"
+                        SemanticProperties.Description="Welcome to dot net Multi platform App U I" />
+
+                    <Button Text="Sort By Name"
+                            Margin="15"
+                            Grid.Column="1"
+                            Command="{Binding SortByAttributeCommand}"
+                            CommandParameter="name"/>
+
+                    <Button Text="Sort By Region"
+                            Margin="15"
+                            Grid.Column="2"
+                            Command="{Binding SortByAttributeCommand}"
+                            CommandParameter="region"/>
+
+                    <Button Text="Sort By Subregion"
+                            Margin="15"
+                            Grid.Column="3"
+                            Command="{Binding SortByAttributeCommand}"
+                            CommandParameter="subregion"/>
+                </Grid>
+            </Border>
+            
+
+            <!--binning the picker for now-->
+            
+            <!--<Picker Title="Select a monkey"
+                ItemsSource="{Binding Countries}"
+                ItemDisplayBinding="{Binding name.official}" />-->
             <!--<Label Text="{Binding Countries}"/>-->
             
             <!--not sure how to add columns here but I really want to!-->

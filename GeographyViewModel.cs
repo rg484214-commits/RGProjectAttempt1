@@ -17,7 +17,7 @@ namespace RGProjectAttempt1
         //backing fields for properties
         private bool _isLoading = false;
         private string _errorMessage = "";
-        //private string _monkeyTitle;
+        //private string _mapTitle;
 
         //URL constant
         private const string GeographyUrl = "https://raw.githubusercontent.com/DonH-ITS/jsonfiles/main/countries-2026.json";
@@ -31,11 +31,13 @@ namespace RGProjectAttempt1
 
         //commands
         public Command LoadGeographyDataCommand { get; }
+        public Command<string> SortByAttributeCommand { get; }
 
         //base constructor
         public GeographyViewModel()
         {
             LoadGeographyDataCommand = new Command(async () => await DownloadGeographyData(GeographyUrl));
+            SortByAttributeCommand = new Command<string>(SortByAttribute);
         }
 
         //useful properties
@@ -51,14 +53,14 @@ namespace RGProjectAttempt1
                 }
             }
         }
-        //public string MonkeyTitle
+        //public string MapTitle
         //{
-        //    get => _monkeyTitle;
+        //    get => _mapTitle;
         //    set
         //    {
-        //        if (_monkeyTitle != value)
+        //        if (_mapTitle != value)
         //        {
-        //            _monkeyTitle = value;
+        //            _mapTitle = value;
         //            OnPropertyChanged();
         //        }
         //    }
@@ -136,6 +138,28 @@ namespace RGProjectAttempt1
                 //runs after all the others
                 //sets IsLoading back to false because we're no longer loading if we reach the end of any version of the above
                 IsLoading = false;
+            }
+        }
+
+        // New collection to refresh the UI
+        public void SortByAttribute(string sortBy)
+        {
+            switch (sortBy)
+            {
+                //i don't know why this isn't working!
+                case "name":
+                    Countries = new ObservableCollection<GeographyData>(
+                        Countries.OrderBy(a => a.name.common));
+                    break;
+                case "region":
+                    Countries = new ObservableCollection<GeographyData>(
+                        Countries.OrderBy(a => a.region));
+                    break;
+
+                case "subregion":
+                    Countries = new ObservableCollection<GeographyData>(
+                        Countries.OrderBy(a => a.subregion));
+                    break;
             }
         }
 
