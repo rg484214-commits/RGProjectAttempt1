@@ -21,7 +21,7 @@ namespace RGProjectAttempt1
         //private string _mapTitle;
 
         //URL constant
-        private const string GeographyUrl = "https://raw.githubusercontent.com/DonH-ITS/jsonfiles/main/countries-2026.json";
+        public const string GeographyUrl = "https://raw.githubusercontent.com/DonH-ITS/jsonfiles/main/countries-2026.json";
 
         //temporarily making a collection of countries? we'll see how this works out
         private ObservableCollection<GeographyData> _countries = new();
@@ -71,6 +71,7 @@ namespace RGProjectAttempt1
                 }
             }
         }
+        public bool IsLoaded { get; private set; } = false;
         public string ErrorMessage
         {
             get => _errorMessage;
@@ -113,6 +114,7 @@ namespace RGProjectAttempt1
                 {
                     string text = await File.ReadAllTextAsync(fileName);
                     Countries = JsonSerializer.Deserialize<ObservableCollection<GeographyData>>(text);
+                    IsLoaded = true;
                 }
                 else
                 {
@@ -126,11 +128,15 @@ namespace RGProjectAttempt1
                         Countries = JsonSerializer.Deserialize<ObservableCollection<GeographyData>>(text);
                         // Cache the file locally
                         await File.WriteAllTextAsync(fileName, text);
-
+                        IsLoaded = true;
+                    }
+                    else
+                    {
+                        ErrorMessage = $"Download failed: {response.StatusCode}";
                     }
 
                 }
-                //IsLoaded = true;
+                IsLoaded = true;
             }
             catch (Exception ex)
             {
@@ -167,20 +173,6 @@ namespace RGProjectAttempt1
                     break;
             }
         }
-
-                //public string MapTitle
-        //{
-        //    get => _mapTitle;
-        //    set
-        //    {
-        //        if (_mapTitle != value)
-        //        {
-        //            _mapTitle = value;
-        //            OnPropertyChanged();
-        //        }
-        //    }
-        //}
-
 
         //implementing Property handler for updates
         protected virtual void OnPropertyChanged(string? propertyName = null)

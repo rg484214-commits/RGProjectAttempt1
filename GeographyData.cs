@@ -7,7 +7,7 @@ namespace RGProjectAttempt1
 {
     class GeographyData
     {
-        //GeographyData myDeserializedClass = JsonConvert.DeserializeObject<List<GeographyData>>(myJsonResponse);
+        GeographyData myDeserializedClass = JsonSerializer.Deserialize<List<GeographyData>>(myJsonResponse);
         public string cca2 { get; set; }
         public string cca3 { get; set; }
         public Name name { get; set; }

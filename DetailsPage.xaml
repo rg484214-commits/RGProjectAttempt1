@@ -5,6 +5,7 @@
              x:Class="RGProjectAttempt1.DetailsPage"
              x:DataType="local:GeographyData"
              x:Name="GeographyDetails">
+    
     <Grid Padding="15" RowSpacing="10" RowDefinitions="Auto,*">
         <VerticalStackLayout Grid.Row="0" Spacing="10">
             <Image x:Name="FlagDetails"
