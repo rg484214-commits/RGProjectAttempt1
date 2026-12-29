@@ -20,9 +20,18 @@ namespace RGProjectAttempt1
             await Shell.Current.GoToAsync("settings");
         }
 
-        private void MainView_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        private async void MainView_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
+            if (e.CurrentSelection.FirstOrDefault() is GeographyData selectedCountry)
+            {
+                var parameters = new Dictionary<string, object>
+                {
+                    { "GeographyData", selectedCountry }
+                };
 
+                await Shell.Current.GoToAsync(nameof(DetailsPage), parameters);
+                ((CollectionView)sender).SelectedItem = null;
+            }
         }
     }
 }
