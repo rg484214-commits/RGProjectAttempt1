@@ -2,12 +2,13 @@
 using System.Collections.Generic;
 using System.Text;
 using System.Text.Json;
+using System.Text.Json.Serialization;
 
 namespace RGProjectAttempt1
 {
-    class GeographyData
+    public class GeographyData
     {
-        GeographyData myDeserializedClass = JsonSerializer.Deserialize<List<GeographyData>>(myJsonResponse);
+        //GeographyData myDeserializedClass = JsonSerializer.Deserialize<List<GeographyData>>(myDeserializedClass);
         public string cca2 { get; set; }
         public string cca3 { get; set; }
         public Name name { get; set; }
