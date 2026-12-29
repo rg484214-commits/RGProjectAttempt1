@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:RGProjectAttempt1"
+             x:Class="RGProjectAttempt1.DetailsPage"
+             x:DataType="local:GeographyData"
+             x:Name="GeographyDetails">
+    <Grid Padding="15" RowSpacing="10" RowDefinitions="Auto,*">
+        <VerticalStackLayout Grid.Row="0" Spacing="10">
+            <Image x:Name="ImageDisplay"
+                   HeightRequest="180" WidthRequest="180" Aspect="AspectFit" />
+            <Label Text="{Binding name.common}" FontAttributes="Bold" FontSize="Large" />
+            <Label Text="{Binding population}" />
+            <Label Text="{Binding area}" />
+            <Label Text="{Binding cca2}" />
+            <!--<Button Text="Back" Clicked="Button_Clicked" Margin="0,10,0,0" />-->
+        </VerticalStackLayout>
+
+        <Grid Grid.Row="1" RowDefinitions="Auto,*" RowSpacing="10">
+            <Label Grid.Row="0" Text="Track Listing" FontSize="Medium" FontAttributes="Bold" />
+        </Grid>
+    </Grid>
+</ContentPage>

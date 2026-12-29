@@ -19,5 +19,10 @@ namespace RGProjectAttempt1
         {
             await Shell.Current.GoToAsync("settings");
         }
+
+        private void MainView_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+
+        }
     }
 }

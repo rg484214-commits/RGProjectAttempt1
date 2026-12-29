@@ -12,7 +12,8 @@ namespace RGProjectAttempt1
     class GeographyViewModel : INotifyPropertyChanged
     {
         //private fields
-        private GeographyData? _geographyData;
+        private GeographyData? _geographyData; //this one's for general usage
+        private GeographyData _selectedCountry; //this one's for navigation to the details page for more expanded info
 
         //backing fields for properties
         private bool _isLoading = false;
@@ -53,18 +54,7 @@ namespace RGProjectAttempt1
                 }
             }
         }
-        //public string MapTitle
-        //{
-        //    get => _mapTitle;
-        //    set
-        //    {
-        //        if (_mapTitle != value)
-        //        {
-        //            _mapTitle = value;
-        //            OnPropertyChanged();
-        //        }
-        //    }
-        //}
+
 
         //methods to check if we're loading the information from the web api the first time
         public bool IsLoading
@@ -93,6 +83,21 @@ namespace RGProjectAttempt1
                 }
             }
         }
+
+        //getter and setter for selecting a specific country for usage in detailspage
+        public GeographyData SelectedCountry
+        {
+            get => _selectedCountry;
+            set
+            {
+                if (_selectedCountry != value)
+                {
+                    _selectedCountry = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+
         public bool IsNotBusy => !IsNotBusy;
 
         //Downloading and restructuring API
@@ -149,7 +154,7 @@ namespace RGProjectAttempt1
                 //i don't know why this isn't working!
                 case "name":
                     Countries = new ObservableCollection<GeographyData>(
-                        Countries.OrderBy(a => a.name.common));
+                        Countries.OrderBy(a => a.name.official));
                     break;
                 case "region":
                     Countries = new ObservableCollection<GeographyData>(
@@ -162,6 +167,19 @@ namespace RGProjectAttempt1
                     break;
             }
         }
+
+                //public string MapTitle
+        //{
+        //    get => _mapTitle;
+        //    set
+        //    {
+        //        if (_mapTitle != value)
+        //        {
+        //            _mapTitle = value;
+        //            OnPropertyChanged();
+        //        }
+        //    }
+        //}
 
 
         //implementing Property handler for updates

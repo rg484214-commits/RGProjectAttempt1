@@ -6,6 +6,7 @@
         {
             InitializeComponent();
             Routing.RegisterRoute("settings", typeof(SettingsPage));
+            Routing.RegisterRoute(nameof(DetailsPage), typeof(DetailsPage));
         }
     }
 }

@@ -32,6 +32,7 @@
             <!--the problem seems to be this, loadgeographydata isn't being found fsr-->
             <!--finally sorted it, it was literally the word "Command" at the end of the command."-->
             <Button Text="Click to Load Countries List"
+                    FontSize="25"
                     HorizontalOptions="Center"
                     HeightRequest="100"
                     WidthRequest="400"
@@ -84,7 +85,8 @@
 
             <CollectionView x:Name="MainView"
                             ItemsSource="{Binding Countries}"
-                            SelectionMode="Single">
+                            SelectionMode="Single"
+                            SelectionChanged="MainView_SelectionChanged">
                 <CollectionView.ItemTemplate>
                     <DataTemplate x:DataType="local:GeographyData">
                         <Border Margin="20"
