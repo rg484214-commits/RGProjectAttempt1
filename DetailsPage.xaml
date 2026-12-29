@@ -3,26 +3,49 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:local="clr-namespace:RGProjectAttempt1"
              x:Class="RGProjectAttempt1.DetailsPage"
-             x:DataType="local:GeographyData"
-             x:Name="GeographyDetails">
-    
-    <Grid Padding="15" RowSpacing="10" RowDefinitions="Auto,*">
-        <VerticalStackLayout Grid.Row="0" Spacing="10">
+             x:DataType="local:GeographyData">
+
+    <ContentPage.Background>
+        <LinearGradientBrush EndPoint="2,0">
+            <GradientStop Color="LightYellow"
+                              Offset="0.1" />
+            <GradientStop Color="Yellow"
+                              Offset="1.0" />
+        </LinearGradientBrush>
+    </ContentPage.Background>
+
+    <!--setting up headings-->
+    <Grid 
+          RowDefinitions="*,*,*"
+          ColumnDefinitions="*,*,*,*,*">
+        <HorizontalStackLayout Grid.Row="0">
+            <Label FontSize="Large" FontAttributes="Bold" HorizontalTextAlignment="Center" Padding="30" Grid.Column="0">Flag</Label>
+            <Label FontSize="Large" FontAttributes="Bold" HorizontalTextAlignment="Center" Padding="30" Grid.Column="1">Official Name</Label>
+            <Label FontSize="Large" FontAttributes="Bold" HorizontalTextAlignment="Center" Padding="30" Grid.Column="2">Area</Label>
+            <Label FontSize="Large" FontAttributes="Bold" HorizontalTextAlignment="Center" Padding="30" Grid.Column="3">Population</Label>
+            <Label FontSize="Large" FontAttributes="Bold" HorizontalTextAlignment="Center" Padding="30" Grid.Column="4">CCA Code</Label>
+        </HorizontalStackLayout>
+        <HorizontalStackLayout Grid.Row="2" Padding="15" Spacing="10">
             <Image x:Name="FlagDetails"
-                    HeightRequest="100"
-                    WidthRequest="200"
+                    WidthRequest="100"
                     Aspect="AspectFit"
-                    HorizontalOptions="Start"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Start"
                     Source="{Binding flags.png}"/>
-            <Label Text="{Binding name.common}" FontAttributes="Bold" FontSize="Large" />
+            <Label Text="{Binding name.official}"/>
+            <Label Text="{Binding name.common}"/>
             <Label Text="{Binding population}" />
             <Label Text="{Binding area}" />
             <Label Text="{Binding cca2}" />
-            <!--<Button Text="Add To Favourites" Clicked="Button_Clicked" Margin="0,10,0,0" />-->
-        </VerticalStackLayout>
+            <Label Text="{Binding cca3}"/>
+            <Label Text="{Binding languages}" /> <!--special case because it's a list--> <!--probably an x:array type scenario? or maybe i set up a method. who is to say! not me-->
+            
+            <!--horribly unfinished ahah-->
 
-        <Grid Grid.Row="1" RowDefinitions="Auto,*" RowSpacing="10">
-            <Label Grid.Row="0" Text="Country Details" FontSize="Medium" FontAttributes="Bold" />
-        </Grid>
-    </Grid>
+        </HorizontalStackLayout>
+        
+        
+
+
+    </Grid>    
 </ContentPage>

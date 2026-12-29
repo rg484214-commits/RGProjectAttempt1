@@ -1,7 +1,5 @@
-﻿//using AndroidX.Lifecycle;
-//needed to comment this out, not sure why!!! come back to this?
-
-using AndroidX.Lifecycle;
+﻿//needed to comment this out, not sure why!!! come back to this?
+//using AndroidX.ConstraintLayout.Core.Motion.Utils;
 
 namespace RGProjectAttempt1
 {
@@ -17,18 +15,13 @@ namespace RGProjectAttempt1
             BindingContext = _viewModel;
         }
 
-        private async void Settings_Clicked(object sender, EventArgs e)
-        {
-            await Shell.Current.GoToAsync("settings");
-        }
-
         private async void MainView_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             if (e.CurrentSelection.FirstOrDefault() is GeographyData selectedCountry)
             {
                 var parameters = new Dictionary<string, object>
                 {
-                    { "GeographyData", selectedCountry }
+                    { "Country", selectedCountry }
                 };
 
                 await Shell.Current.GoToAsync(nameof(DetailsPage), parameters);
@@ -36,7 +29,8 @@ namespace RGProjectAttempt1
             }
         }
 
-//for if we want to appear without the button
+        //for if we want to appear without the button
+        //should implement some loading bars
         //protected override async void OnAppearing()
         //{
         //    base.OnAppearing();
@@ -46,5 +40,7 @@ namespace RGProjectAttempt1
         //        await _viewModel.DownloadGeographyData("https://raw.githubusercontent.com/DonH-ITS/jsonfiles/main/countries-2026.json");
         //    }
         //}
+
+        //leaving the title in, it makes me smile
     }
 }

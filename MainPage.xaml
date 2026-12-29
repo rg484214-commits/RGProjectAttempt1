@@ -5,6 +5,7 @@
              x:Class="RGProjectAttempt1.MainPage"
              x:DataType="local:GeographyViewModel"
              Title="Geographyyyy">
+    <!--leaving this title in-->
 
     <ContentPage.Background>
         <LinearGradientBrush EndPoint="2,0">
@@ -15,9 +16,6 @@
         </LinearGradientBrush>
     </ContentPage.Background>
 
-    <ContentPage.ToolbarItems>
-        <ToolbarItem Text="Settings" Clicked="Settings_Clicked" />
-    </ContentPage.ToolbarItems>
 
     <ScrollView>
         <VerticalStackLayout
@@ -25,7 +23,7 @@
             Spacing="25">
 
             <Label
-                Text="Geography!"
+                Text="Welcome to the big list of Countries from: Earth"
                 Style="{StaticResource Headline}"
                 SemanticProperties.HeadingLevel="Level1" />
 
